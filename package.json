@@ -1,0 +1,20 @@
+{
+  "name": "nusay-art",
+  "private": true,
+  "type": "module",
+  "description": "Монорепо: Laravel API (backend/) и Nuxt SSR-фронтенд (frontend/)",
+  "scripts": {
+    "dev": "concurrently -k -c blue,green -n api,web \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "cd backend && php artisan serve --port=8000",
+    "dev:web": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "start": "node frontend/.output/server/index.mjs",
+    "test": "npm run test:api && npm run test:web",
+    "test:api": "cd backend && php artisan test",
+    "test:web": "npm --prefix frontend run test",
+    "setup": "composer --working-dir=backend run setup && npm --prefix frontend install && npm --prefix frontend exec nuxt prepare"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.3"
+  }
+}
